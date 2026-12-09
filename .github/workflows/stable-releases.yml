@@ -33,5 +33,7 @@ jobs:
           TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
           TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
         run: |
+          TMP_DIST=$(mktemp -d)
+          tar -xf release-assets/appimage-builder_python-dist.tar -C "$TMP_DIST"
           sudo apt-get -y install twine
-          twine upload release-assets/*
+          twine upload --verbose "$TMP_DIST"/*.whl "$TMP_DIST"/*.tar.gz
