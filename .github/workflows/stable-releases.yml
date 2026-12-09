@@ -33,5 +33,5 @@ jobs:
           TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
           TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
         run: |
-         sudo apt-get -y install python3-twine
-         twine upload release-assets/*
+          sudo apt-get -y install twine
+          twine upload release-assets/*
