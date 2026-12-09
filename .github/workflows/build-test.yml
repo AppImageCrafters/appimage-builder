@@ -128,7 +128,8 @@ jobs:
           cd ${{ github.workspace }}/recipes/appimage-builder
           tar -cvf appimage-builder_x86_64-AppImage.tar -C ${{ github.workspace }}/recipes/appimage-builder/ *x86_64.AppImage*
           tar -cvf appimage-builder_x86_64-AppImage-DEBUG.tar -C ${{ github.workspace }}/recipes/appimage-builder/ *-DEBUG.AppImage*
-          tar -czvf ${{ github.workspace }}/appimage-builder_python-dist.tar.gz -C ${{ github.workspace }}/dist .
+          tar -cvf ${{ github.workspace }}/appimage-builder_python-dist.tar -C ${{ github.workspace }}/dist .
+          ls -lha ${{ github.workspace }}/dist/*
       - name: Upload AppImageBuilder AppImage
         uses: actions/upload-artifact@v7
         with:
@@ -145,7 +146,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: appimage-builder-pydist
-          path: "${{ github.workspace }}/appimage-builder_python-dist.tar.gz"
+          path: "${{ github.workspace }}/appimage-builder_python-dist.tar"
           retention-days: 7
       - name: Upload Bash AppImage
         uses: actions/upload-artifact@v7
