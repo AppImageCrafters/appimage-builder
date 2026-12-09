@@ -70,8 +70,8 @@ jobs:
       - name: Install python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.14'
-          cache: 'pip'
+          python-version: "3.14"
+          cache: "pip"
       - name: Install appimage-builder and run tests
         run: |
           pip install pytest
@@ -80,7 +80,7 @@ jobs:
 
   build-pack-bash:
     runs-on: ubuntu-26.04
-    needs: [ pytest-ubuntu-container, pytest-ubuntu-runner, pytest-archlinux ]
+    needs: [pytest-ubuntu-container, pytest-ubuntu-runner, pytest-archlinux]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -128,28 +128,28 @@ jobs:
           cd ${{ github.workspace }}/recipes/appimage-builder
           tar -cvf appimage-builder_x86_64-AppImage.tar -C ${{ github.workspace }}/recipes/appimage-builder/ *x86_64.AppImage*
           tar -cvf appimage-builder_x86_64-AppImage-DEBUG.tar -C ${{ github.workspace }}/recipes/appimage-builder/ *-DEBUG.AppImage*
-          tar -cvf ${{ github.workspace }}/appimage-builder_python-dist.tar -C ${{ github.workspace }}/dist .
+          tar -czvf ${{ github.workspace }}/appimage-builder_python-dist.tar.gz -C ${{ github.workspace }}/dist .
       - name: Upload AppImageBuilder AppImage
         uses: actions/upload-artifact@v7
         with:
           name: appimage-builder.AppImage
-          path: '${{ github.workspace }}/recipes/appimage-builder/appimage-builder_x86_64-AppImage.tar'
+          path: "${{ github.workspace }}/recipes/appimage-builder/appimage-builder_x86_64-AppImage.tar"
           retention-days: 7
       - name: Upload AppImageBuilder Debug AppImage
         uses: actions/upload-artifact@v7
         with:
           name: appimage-builder-DEBUG.AppImage
-          path: '${{ github.workspace }}/recipes/appimage-builder/appimage-builder_x86_64-AppImage-DEBUG.tar'
+          path: "${{ github.workspace }}/recipes/appimage-builder/appimage-builder_x86_64-AppImage-DEBUG.tar"
           retention-days: 7
       - name: Upload AppImageBuilder Python dist
         uses: actions/upload-artifact@v7
         with:
           name: appimage-builder-pydist
-          path: '${{ github.workspace }}/appimage-builder_python-dist.tar'
+          path: "${{ github.workspace }}/appimage-builder_python-dist.tar.gz"
           retention-days: 7
       - name: Upload Bash AppImage
         uses: actions/upload-artifact@v7
         with:
           name: bash.AppImage
-          path: '${{ github.workspace }}/recipes/bash/*.AppImage*'
+          path: "${{ github.workspace }}/recipes/bash/*.AppImage*"
           retention-days: 7
