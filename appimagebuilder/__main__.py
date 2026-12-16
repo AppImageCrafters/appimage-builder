@@ -11,7 +11,6 @@
 #  The above copyright notice and this permission notice shall be included in
 #  all copies or substantial portions of the Software.
 import logging
-import subprocess
 from importlib.metadata import version
 
 from appimagebuilder import recipe
@@ -28,6 +27,7 @@ def __main__():
     args = parser.parse()
 
     _setup_logging_config(args)
+    logging.info("command line %s" % args)
 
     if args.version:
         print("appimage-builder:", version("appimage-builder"))

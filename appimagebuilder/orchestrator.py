@@ -9,6 +9,7 @@
 #
 #  The above copyright notice and this permission notice shall be included in
 #  all copies or substantial portions of the Software.
+import logging
 import os
 import pathlib
 
@@ -40,6 +41,8 @@ class Orchestrator:
 
     def _prepare_commands_for_recipe_v1(self, args, recipe):
         context = self._extract_v1_recipe_context(args, recipe)
+        logging.info("context build directory: %s", context.build_dir)
+        logging.info("context cache directory: %s", context.cache_dir)
         commands = []
         if not args.skip_script:
             command = RunScriptCommand(context, recipe.script, "main script")

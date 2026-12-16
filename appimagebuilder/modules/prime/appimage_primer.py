@@ -104,7 +104,7 @@ class AppImagePrimer(BasePrimer):
             "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-%s"
             % self.bundle_main_arch
         )
-        logging.info("Downloading: %s" % url)
+        logging.info("Downloading: %s -> %s", url, self.carrier_path)
 
         os.makedirs(self.carrier_path.parent, exist_ok=True)
         request.urlretrieve(url, self.carrier_path)
